@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>ჭკვიანი სამყნობი მოწყობილობა</title>
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="screen">
+    <header class="screen-header">
+      <div class="glow"></div>
+      <h1>ჭკვიანი სამყნობი მოწყობილობა</h1>
+    </header>
+    <main class="screen-body">
+      <div class="category-bar" role="tablist" aria-label="Categories">
+        <button id="catVine" class="category-btn active" role="tab" aria-selected="true">ვაზი · Grapevine</button>
+        <button id="catHazel" class="category-btn" role="tab" aria-selected="false">თხილი · Hazelnut</button>
+      </div>
+      <h2 id="categoryTitle" class="category-title">ვაზის დამყნობის მეთოდები (Grapevine Grafting)</h2>
+      <section class="tiles">
+        <!-- Grapevine methods (4 only) -->
+        <button class="tile" data-category="vine" data-method="45° გრაჯერიანი დამყნობა" data-steps='["მოამზადე 45° ჭრილი.", "შეახამე კალამი და საძირე.", "გამაგრე სამაგრით."]'>
+          <span class="tile-icon">🔪</span>
+          <span class="tile-label">45° გრაჯერიანი დამყნობა</span>
+          <span class="tile-sub">Whip & Tongue</span>
+        </button>
+        <button class="tile" data-category="vine" data-method="ჭრილზე დამყნობა" data-steps='["გააკეთე ღრმა ჭრილი საძირზე.", "ჩასვი კალამი ჭრილში.", "შემოახვიე იზოლაციით."]'>
+          <span class="tile-icon">🌿</span>
+          <span class="tile-label">ჭრილზე დამყნობა</span>
+          <span class="tile-sub">Splice / Cleft</span>
+        </button>
+        <button class="tile" data-category="vine" data-method="გვერდითი დამყნობა" data-steps='["შექმენი გვერდითი ჭრილი.", "გადააბა კალამი გვერდულად.", "დაფიქსირე ლენტით."]'>
+          <span class="tile-icon">🌱</span>
+          <span class="tile-label">გვერდითი დამყნობა</span>
+          <span class="tile-sub">Side Graft</span>
+        </button>
+        <button class="tile" data-category="vine" data-method="ტოტზე დამყნობა" data-steps='["არჩევე ჯანსაღი ტოტი.", "გააკეთე სუფთა ჭრილი.", "დაამყენე მჭიდროდ."]'>
+          <span class="tile-icon">🌳</span>
+          <span class="tile-label">ტოტზე დამყნობა</span>
+          <span class="tile-sub">On Branch</span>
+        </button>
+        
+        <!-- Hazelnut methods (4 only) -->
+        <button class="tile" data-category="hazelnut" data-method="ირიბი ჭრა" data-steps='["მოამზადე ირიბი ჭრილი.", "დაამთხვიე კალამი.", "დაფიქსირე მჭიდროდ."]'>
+          <span class="tile-icon">🔪</span>
+          <span class="tile-label">ირიბი ჭრა</span>
+          <span class="tile-sub">Angled Splice</span>
+        </button>
+        <button class="tile" data-category="hazelnut" data-method="ომეგა ჭრა" data-steps='["გააკეთე ომეგა ფორმის ჭრილი.", "ჩასვი კალამი ომეგა ჭრილში.", "დაფიქსირე ლენტით."]'>
+          <span class="tile-icon">Ω</span>
+          <span class="tile-label">ომეგა ჭრა</span>
+          <span class="tile-sub">Omega Cut</span>
+        </button>
+        <button class="tile" data-category="hazelnut" data-method="გვერდითი დამყნობა" data-steps='["შექმენი გვერდითი ჭრილი.", "გადააბა კალამი გვერდულად.", "დაფიქსირე ლენტით."]'>
+          <span class="tile-icon">🌱</span>
+          <span class="tile-label">გვერდითი დამყნობა</span>
+          <span class="tile-sub">Side Graft</span>
+        </button>
+        <button class="tile" data-category="hazelnut" data-method="ტოტზე დამყნობა" data-steps='["არჩევე ჯანსაღი ტოტი.", "გააკეთე სუფთა ჭრილი.", "დაამყენე მჭიდროდ."]'>
+          <span class="tile-icon">🌳</span>
+          <span class="tile-label">ტოტზე დამყნობა</span>
+          <span class="tile-sub">On Branch</span>
+        </button>
+
+        <!-- AI Vision tile visible in both categories -->
+        <button class="tile wide" data-method="AI Vision" data-category="both" data-steps='["მომდევნო ვერსიაში ჩაერთვება ESP32-CAM.", "აირჩევა მოდელი და სიხშირე."]'>
+          <span class="tile-icon">🤖</span>
+          <span class="tile-label">AI Vision</span>
+          <span class="tile-sub">Model-Assisted Guidance</span>
+        </button>
+        
+        <!-- Debug button -->
+        <button id="debugAI" style="position: fixed; top: 10px; right: 10px; z-index: 1000; background: red; color: white; padding: 10px;">DEBUG AI</button>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal -->
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="modal-backdrop"></div>
+    <div class="modal-dialog" role="dialog" aria-modal="true">
+      <header class="modal-header">
+        <h2 id="modalTitle">ინსტრუქცია</h2>
+        <button id="modalClose" class="icon-btn" aria-label="დახურვა">✕</button>
+      </header>
+      <div class="modal-content">
+        <ul id="modalSteps" class="steps"></ul>
+      </div>
+      <footer class="modal-footer">
+        <button id="startBtn" class="cta">დაწყება</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Video Modal for Splice/Cleft -->
+  <div id="videoModal" class="video-modal" aria-hidden="true">
+    <div class="video-modal-backdrop"></div>
+    <div class="video-modal-container" role="dialog" aria-modal="true">
+      <header class="video-modal-header">
+        <h2 class="video-modal-title">სიმულაცია — ჭრილზე დამყნობა</h2>
+        <p class="video-modal-subtitle">ვიდეოს მაგალითი რეალური დამყნობის პროცესიდან</p>
+        <button id="videoModalClose" class="video-modal-close" aria-label="დახურვა">✕</button>
+      </header>
+      <div class="video-modal-content">
+        <video id="instructionVideo" autoplay loop muted playsinline>
+          <source src="ylorwi.mp4" type="video/mp4">
+          თქვენი ბრაუზერი არ უჭერს მხარს ვიდეო ფორმატს.
+        </video>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
+

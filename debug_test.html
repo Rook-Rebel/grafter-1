@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Vision Debug Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background: #1a1a2e; color: white; }
+        .tile { padding: 20px; margin: 10px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); cursor: pointer; border-radius: 10px; }
+        .tile:hover { background: rgba(255,255,255,0.2); }
+        .ai-vision-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 1000; }
+        .ai-vision-modal.show { display: block; }
+        .ai-vision-container { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: #2a2a3e; padding: 30px; border-radius: 15px; color: white; }
+        .ai-vision-close { float: right; background: #ff4444; color: white; border: none; padding: 8px 12px; cursor: pointer; border-radius: 5px; }
+        .ai-vision-title { margin: 0 0 20px 0; color: #9EFF57; }
+    </style>
+</head>
+<body>
+    <h1>AI Vision Debug Test</h1>
+    
+    <div class="tile" data-method="AI Vision">
+        <h3>🤖 AI Vision Test</h3>
+        <p>Click to test AI Vision functionality</p>
+    </div>
+    
+    <!-- AI Vision Modal -->
+    <div id="aiVisionModal" class="ai-vision-modal" aria-hidden="true">
+        <div class="ai-vision-container">
+            <button id="aiVisionClose" class="ai-vision-close">✕</button>
+            <h2 class="ai-vision-title">AI Vision Debug</h2>
+            <p>AI Vision modal is working!</p>
+            <div id="aiVisionLoading" style="display: block;">
+                <p>Loading...</p>
+            </div>
+            <div id="aiVisionCamera" style="display: none;">
+                <p>Camera would be here</p>
+            </div>
+            <div id="aiVisionError" style="display: none;">
+                <p>Error state</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="debug_ai_vision.js"></script>
+</body>
+</html>

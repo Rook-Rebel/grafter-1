@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Vision Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background: #1a1a1a;
+            color: white;
+        }
+        .test-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .video-container {
+            position: relative;
+            width: 640px;
+            height: 480px;
+            margin: 20px auto;
+            border: 2px solid #9EFF57;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        #cameraVideo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        #detectionCanvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 10;
+        }
+        .controls {
+            text-align: center;
+            margin: 20px 0;
+        }
+        button {
+            background: #9EFF57;
+            color: #000;
+            border: none;
+            padding: 10px 20px;
+            margin: 0 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover {
+            background: #7ACC00;
+        }
+        .status {
+            text-align: center;
+            margin: 10px 0;
+            font-size: 18px;
+        }
+        .debug {
+            background: #333;
+            padding: 10px;
+            border-radius: 6px;
+            margin: 10px 0;
+            font-family: monospace;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🤖 AI Vision Detection Test</h1>
+        
+        <div class="controls">
+            <button id="startBtn">Start Camera</button>
+            <button id="stopBtn">Stop Camera</button>
+            <button id="testBtn">Test Detection</button>
+        </div>
+        
+        <div class="status" id="status">Ready to start</div>
+        
+        <div class="video-container">
+            <video id="cameraVideo" autoplay muted playsinline style="display: none;"></video>
+            <canvas id="detectionCanvas"></canvas>
+        </div>
+        
+        <div class="debug" id="debug">Debug info will appear here...</div>
+    </div>
+
+    <script>
+        let cameraVideo, detectionCanvas, detectionCtx;
+        let stream = null;
+        let isDetecting = false;
+        let detectionInterval = null;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            cameraVideo = document.getElementById('cameraVideo');
+            detectionCanvas = document.getElementById('detectionCanvas');
+            detectionCtx = detectionCanvas.getContext('2d');
+            
+            document.getElementById('startBtn').addEventListener('click', startCamera);
+            document.getElementById('stopBtn').addEventListener('click', stopCamera);
+            document.getElementById('testBtn').addEventListener('click', testDetection);
+        });
+
+        async function startCamera() {
+            try {
+                updateStatus('Starting camera...');
+                stream = await navigator.mediaDevices.getUserMedia({ video: true });
+                cameraVideo.srcObject = stream;
+                cameraVideo.style.display = 'block';
+                
+                cameraVideo.addEventListener('loadedmetadata', () => {
+                    setupCanvas();
+                    updateStatus('Camera ready! Click Test Detection');
+                });
+                
+            } catch (error) {
+                updateStatus('Camera error: ' + error.message);
+                console.error('Camera error:', error);
+            }
+        }
+
+        function stopCamera() {
+            if (stream) {
+                stream.getTracks().forEach(track => track.stop());
+                stream = null;
+            }
+            cameraVideo.style.display = 'none';
+            detectionCtx.clearRect(0, 0, detectionCanvas.width, detectionCanvas.height);
+            updateStatus('Camera stopped');
+        }
+
+        function setupCanvas() {
+            if (!detectionCanvas || !detectionCtx || !cameraVideo) return;
+            
+            const videoRect = cameraVideo.getBoundingClientRect();
+            detectionCanvas.width = cameraVideo.videoWidth;
+            detectionCanvas.height = cameraVideo.videoHeight;
+            detectionCanvas.style.width = videoRect.width + 'px';
+            detectionCanvas.style.height = videoRect.height + 'px';
+            
+            updateDebug(`Canvas: ${detectionCanvas.width}x${detectionCanvas.height}, Video: ${cameraVideo.videoWidth}x${cameraVideo.videoHeight}`);
+        }
+
+        async function testDetection() {
+            if (!cameraVideo || !detectionCanvas) {
+                updateStatus('Please start camera first');
+                return;
+            }
+
+            try {
+                updateStatus('Testing detection...');
+                
+                // Capture frame
+                const canvas = document.createElement('canvas');
+                const ctx = canvas.getContext('2d');
+                canvas.width = cameraVideo.videoWidth;
+                canvas.height = cameraVideo.videoHeight;
+                ctx.drawImage(cameraVideo, 0, 0, canvas.width, canvas.height);
+                
+                const imageData = canvas.toDataURL('image/jpeg', 0.8);
+                updateDebug(`Sending frame: ${canvas.width}x${canvas.height}`);
+                
+                // Send to backend
+                const response = await fetch('http://localhost:5000/api/detect', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ image: imageData })
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+                
+                const result = await response.json();
+                updateDebug(`Response: ${JSON.stringify(result, null, 2)}`);
+                
+                if (result.detections && result.detections.length > 0) {
+                    drawDetections(result.detections);
+                    updateStatus(`Found ${result.detections.length} detection(s)!`);
+                } else {
+                    updateStatus('No detections found');
+                    detectionCtx.clearRect(0, 0, detectionCanvas.width, detectionCanvas.height);
+                }
+                
+            } catch (error) {
+                updateStatus('Detection error: ' + error.message);
+                updateDebug('Error: ' + error.message);
+            }
+        }
+
+        function drawDetections(detections) {
+            if (!detectionCtx || !detectionCanvas) return;
+            
+            // Clear canvas
+            detectionCtx.clearRect(0, 0, detectionCanvas.width, detectionCanvas.height);
+            
+            detections.forEach((detection, index) => {
+                const bbox = detection.bbox;
+                const confidence = detection.confidence;
+                
+                const x1 = bbox.x1;
+                const y1 = bbox.y1;
+                const x2 = bbox.x2;
+                const y2 = bbox.y2;
+                const width = x2 - x1;
+                const height = y2 - y1;
+                
+                updateDebug(`Drawing box ${index}: (${x1}, ${y1}) to (${x2}, ${y2}), conf: ${confidence}`);
+                
+                // Draw bounding box
+                detectionCtx.strokeStyle = '#9EFF57';
+                detectionCtx.lineWidth = 3;
+                detectionCtx.strokeRect(x1, y1, width, height);
+                
+                // Draw text
+                const text = 'გადაჭერი აქ';
+                const fontSize = Math.max(16, width / 15);
+                detectionCtx.font = `${fontSize}px Arial`;
+                detectionCtx.fillStyle = '#9EFF57';
+                detectionCtx.textAlign = 'center';
+                detectionCtx.textBaseline = 'bottom';
+                detectionCtx.fillText(text, x1 + width / 2, y1 - 5);
+                
+                // Draw confidence
+                const confText = `${Math.round(confidence * 100)}%`;
+                detectionCtx.font = `${fontSize * 0.7}px Arial`;
+                detectionCtx.fillStyle = '#9EFF57';
+                detectionCtx.textAlign = 'left';
+                detectionCtx.textBaseline = 'top';
+                detectionCtx.fillText(confText, x1 + 5, y1 + 5);
+            });
+        }
+
+        function updateStatus(message) {
+            document.getElementById('status').textContent = message;
+        }
+
+        function updateDebug(message) {
+            document.getElementById('debug').textContent = message;
+        }
+    </script>
+</body>
+</html>

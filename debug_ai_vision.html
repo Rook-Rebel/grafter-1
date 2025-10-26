@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Vision Debug</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .tile { padding: 20px; margin: 10px; background: #f0f0f0; border: 1px solid #ccc; cursor: pointer; }
+        .tile:hover { background: #e0e0e0; }
+        .ai-vision-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 1000; }
+        .ai-vision-modal.show { display: block; }
+        .ai-vision-container { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; padding: 20px; border-radius: 10px; }
+        .ai-vision-close { float: right; background: #ff4444; color: white; border: none; padding: 5px 10px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>AI Vision Debug Test</h1>
+    
+    <div class="tile" data-method="AI Vision">
+        <h3>AI Vision Test</h3>
+        <p>Click to test AI Vision functionality</p>
+    </div>
+    
+    <!-- AI Vision Modal -->
+    <div id="aiVisionModal" class="ai-vision-modal" aria-hidden="true">
+        <div class="ai-vision-container">
+            <button id="aiVisionClose" class="ai-vision-close">✕</button>
+            <h2>AI Vision Debug</h2>
+            <p>AI Vision modal is working!</p>
+            <div id="aiVisionLoading" style="display: block;">
+                <p>Loading...</p>
+            </div>
+            <div id="aiVisionCamera" style="display: none;">
+                <p>Camera would be here</p>
+            </div>
+            <div id="aiVisionError" style="display: none;">
+                <p>Error state</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        console.log('Debug script loaded');
+        
+        // Initialize AI Vision elements
+        const aiVisionModal = document.getElementById('aiVisionModal');
+        const aiVisionClose = document.getElementById('aiVisionClose');
+        
+        console.log('AI Vision Modal:', aiVisionModal);
+        console.log('AI Vision Close:', aiVisionClose);
+        
+        // AI Vision functions
+        function openAIVision() {
+            console.log('Opening AI Vision...');
+            if (aiVisionModal) {
+                aiVisionModal.setAttribute('aria-hidden', 'false');
+                aiVisionModal.classList.add('show');
+                console.log('AI Vision modal opened');
+            } else {
+                console.error('AI Vision modal not found!');
+            }
+        }
+        
+        function closeAIVision() {
+            console.log('Closing AI Vision...');
+            if (aiVisionModal) {
+                aiVisionModal.classList.remove('show');
+                setTimeout(() => {
+                    aiVisionModal.setAttribute('aria-hidden', 'true');
+                }, 400);
+                console.log('AI Vision modal closed');
+            }
+        }
+        
+        // Event listeners
+        document.querySelectorAll('.tile').forEach(tile => {
+            tile.addEventListener('click', () => {
+                const method = tile.getAttribute('data-method') || '';
+                console.log('Tile clicked:', method);
+                
+                if (method === 'AI Vision') {
+                    console.log('AI Vision tile clicked');
+                    openAIVision();
+                    return;
+                }
+            });
+        });
+        
+        if (aiVisionClose) {
+            aiVisionClose.addEventListener('click', closeAIVision);
+        }
+        
+        console.log('Event listeners attached');
+    </script>
+</body>
+</html>

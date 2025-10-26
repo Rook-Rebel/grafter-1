@@ -1,0 +1,75 @@
+# Virtual Environment
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# PyTorch
+*.pth
+*.pt
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.temp
+
+# Model files (keep .pt for AI model)
+runs/detect/train/
+runs/detect/train2/
+runs/detect/train4/
+*.onnx
+*.tflite
+# Keep runs/detect/train3/weights/best.pt for AI model
+
+# Training data
+train/
+valid/
+test/
+data.yaml
+
+# Large video files
+*.mp4
+*.avi
+*.mov
+
+# Node modules (if any)
+node_modules/
+
+# Cache
+.cache/

@@ -1,0 +1,592 @@
+:root {
+    --green: #73D700;
+    --glass: rgba(255,255,255,0.08);
+    --glass-strong: rgba(255,255,255,0.14);
+    --bg: #0e0f11;
+    --panel: #1E1E1E;
+    --text: #ffffff;
+    --muted: #c9c9c9;
+    --shadow: 0 20px 60px rgba(0,0,0,0.45);
+    --radius: 16px;
+  }
+  
+  /* Font: Dachi The Lynx from typeface.ge */
+  @font-face {
+    font-family: 'Dachi The Lynx';
+    src: url('https://typeface.ge/ka/font/Dachi+The+Lynx') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    color: var(--text);
+    font: 15px/1.5 'Dachi The Lynx', 'Noto Sans Georgian', 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+    background: radial-gradient(1200px 800px at 20% 10%, #20262b 0%, #0e0f11 40%),
+                linear-gradient(180deg, rgba(255,255,255,0.05), rgba(0,0,0,0.2));
+  }
+  
+  .screen {
+    min-height: 100vh;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    place-items: stretch;
+    background:
+      radial-gradient(800px 400px at 70% 0%, rgba(115,215,0,0.12), transparent 60%),
+      linear-gradient(135deg, rgba(255,255,255,0.06), rgba(0,0,0,0.25));
+  }
+  
+  .screen-header {
+    position: relative;
+    padding: 18px 20px 14px;
+    backdrop-filter: saturate(150%) blur(12px);
+    -webkit-backdrop-filter: saturate(150%) blur(12px);
+    background: linear-gradient(180deg, var(--glass-strong), rgba(0,0,0,0.25));
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.35) inset;
+  }
+  .screen-header h1 {
+    margin: 0;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.4);
+    font-family: 'Dachi The Lynx', 'Noto Sans Georgian', 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+  }
+  .screen-header .glow {
+    position: absolute; inset: -1px 0 auto; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--green), transparent);
+    opacity: .8;
+  }
+  
+  .screen-body {
+    display: grid;
+    place-items: center;
+    padding: 18px;
+  }
+  
+  .category-bar {
+    width: min(100%, 860px);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .category-btn {
+    background: linear-gradient(180deg, rgba(255,255,255,0.18), rgba(255,255,255,0.06));
+    border: 1px solid rgba(255,255,255,0.2);
+    color: var(--text);
+    padding: 10px 12px;
+    border-radius: 14px;
+    box-shadow: var(--shadow), inset 0 1px 0 rgba(255,255,255,0.18);
+    backdrop-filter: blur(10px) saturate(120%);
+    -webkit-backdrop-filter: blur(10px) saturate(120%);
+  }
+  .category-btn.active {
+    background: linear-gradient(180deg, rgba(115,215,0,0.35), rgba(115,215,0,0.14));
+    border-color: rgba(115,215,0,0.55);
+  }
+  .category-title { width: min(100%, 860px); margin: 8px 0 8px; opacity: .9; }
+  
+  .tiles {
+    width: min(100%, 860px);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 14px;
+  }
+  
+  .tile {
+    position: relative;
+    display: grid; place-items: center; text-align: center;
+    background: linear-gradient(180deg, rgba(255,255,255,0.12), rgba(255,255,255,0.04));
+    border: 1px solid rgba(255,255,255,0.16);
+    color: var(--text);
+    border-radius: 18px;
+    padding: 18px 14px;
+    min-height: 110px;
+    box-shadow: var(--shadow), inset 0 1px 0 rgba(255,255,255,0.18);
+    backdrop-filter: blur(12px) saturate(120%);
+    -webkit-backdrop-filter: blur(12px) saturate(120%);
+    transform: translateZ(0);
+    transition: transform .12s ease, box-shadow .2s ease, background .2s ease;
+  }
+  .tile.wide { grid-column: span 2; }
+  .tile:before {
+    content: "";
+    position: absolute; inset: 0;
+    background: radial-gradient(180px 80px at 20% 10%, rgba(255,255,255,0.25), transparent 60%);
+    border-radius: inherit; pointer-events: none;
+  }
+  .tile:active { transform: translateY(2px) scale(0.995); box-shadow: 0 8px 20px rgba(0,0,0,0.5) inset; }
+  .tile:hover { transform: translateY(-2px); }
+  .tile:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(115,215,0,0.5), var(--shadow); }
+  
+  .tile-icon { font-size: 28px; filter: drop-shadow(0 6px 12px rgba(0,0,0,0.35)); }
+  .tile-label { margin-top: 8px; font-weight: 600; text-shadow: 0 1px 8px rgba(0,0,0,0.35); font-family: 'Dachi The Lynx', 'Noto Sans Georgian', 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial; }
+  .category-title { font-family: 'Dachi The Lynx', 'Noto Sans Georgian', 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial; }
+  .tile-sub { margin-top: 2px; font-size: 12px; color: var(--muted); }
+  
+  /* Modal */
+  .modal { position: fixed; inset: 0; display: grid; place-items: center; z-index: 20; pointer-events: none; }
+  .modal[aria-hidden="true"] { visibility: hidden; }
+  .modal-backdrop { position: absolute; inset: 0; background: rgba(0,0,0,0.45); opacity: 0; transition: opacity .2s; }
+  .modal-dialog {
+    position: relative; width: min(92vw, 520px);
+    background: linear-gradient(180deg, rgba(255,255,255,0.18), rgba(255,255,255,0.07));
+    border: 1px solid rgba(255,255,255,0.22);
+    backdrop-filter: blur(14px) saturate(125%);
+    -webkit-backdrop-filter: blur(14px) saturate(125%);
+    border-radius: 18px; box-shadow: var(--shadow);
+    transform: translateY(12px); opacity: 0; transition: transform .26s ease, opacity .26s ease;
+  }
+  .modal:not([aria-hidden="true"]) { pointer-events: auto; }
+  .modal:not([aria-hidden="true"]) .modal-backdrop { opacity: 1; }
+  .modal:not([aria-hidden="true"]) .modal-dialog { transform: translateY(0); opacity: 1; }
+  
+  .modal-header { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; }
+  .modal-header h2 { margin: 0; }
+  .icon-btn { background: transparent; border: none; color: var(--text); font-size: 20px; cursor: pointer; }
+  .icon-btn:active { transform: translateY(1px); }
+  
+  .modal-content { padding: 0 16px 10px; color: var(--text); }
+  .steps { margin: 0; padding: 0 0 0 18px; }
+  .steps li { margin: 6px 0; color: var(--muted); }
+  .modal-footer { padding: 12px 16px 16px; display: flex; justify-content: flex-end; }
+  .cta {
+    background: linear-gradient(180deg, #88ff1f, #73D700);
+    border: 1px solid rgba(0,0,0,0.25);
+    color: #0a0;
+    color: #0b2d00;
+    padding: 10px 16px; border-radius: 12px; font-weight: 700; cursor: pointer;
+    box-shadow: 0 12px 24px rgba(115,215,0,0.25);
+  }
+  .cta:active { transform: translateY(1px); }
+  
+  @media (min-width: 740px) {
+    .tile { min-height: 140px; padding: 22px 18px; }
+    .tile-icon { font-size: 32px; }
+    .tile-label { font-size: 16px; }
+  }
+  
+  button { -webkit-tap-highlight-color: transparent; }
+  
+  /* AI Vision Modal Styles */
+  .ai-vision-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .ai-vision-backdrop {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+  
+  .ai-vision-container {
+    position: relative;
+    width: 90vw;
+    height: 90vh;
+    max-width: 1200px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.18), rgba(255,255,255,0.07));
+    border: 1px solid rgba(255,255,255,0.22);
+    backdrop-filter: blur(14px) saturate(125%);
+    -webkit-backdrop-filter: blur(14px) saturate(125%);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  
+  .ai-vision-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 30px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    background: rgba(255,255,255,0.02);
+  }
+  
+  .ai-vision-title {
+    font-family: 'Dachi The Lynx', 'Noto Sans Georgian', 'Poppins', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--green);
+    margin: 0;
+    text-shadow: 0 0 10px rgba(115,215,0,0.3);
+  }
+  
+  .ai-vision-close {
+    background: rgba(255, 68, 68, 0.9);
+    color: white;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 4px 15px rgba(255, 68, 68, 0.3);
+  }
+  
+  .ai-vision-close:hover {
+    background: rgba(255, 68, 68, 1);
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(255, 68, 68, 0.4);
+  }
+  
+  .ai-vision-content {
+    height: calc(100% - 80px);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .ai-vision-loading {
+    text-align: center;
+    color: var(--text);
+  }
+  
+  .loading-spinner {
+    width: 50px;
+    height: 50px;
+    border: 3px solid rgba(115,215,0,0.3);
+    border-top: 3px solid var(--green);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 20px;
+  }
+  
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+  
+  .loading-text {
+    font-family: 'Dachi The Lynx', 'Noto Sans Georgian', 'Poppins', sans-serif;
+    font-size: 1.1rem;
+    margin: 0;
+  }
+  
+  .ai-vision-camera {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  #cameraVideo {
+    width: 100%;
+    height: 80%;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  }
+  
+  #detectionCanvas {
+    position: absolute;
+    top: 10%;
+    left: 5%;
+    width: 90%;
+    height: 80%;
+    pointer-events: none;
+    z-index: 10;
+  }
+  
+  .detection-info {
+    margin-top: 20px;
+    display: flex;
+    gap: 20px;
+    font-family: 'Dachi The Lynx', 'Noto Sans Georgian', 'Poppins', sans-serif;
+    flex-wrap: wrap;
+  }
+  
+  .detection-status,
+  .detection-count,
+  .inference-time {
+    background: var(--glass);
+    padding: 8px 16px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    font-size: 14px;
+  }
+  
+  .inference-time {
+    color: var(--green);
+    font-weight: 600;
+  }
+  
+  /* Stable AI Vision frame with consistent green styling */
+  #visionFrame {
+    transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out, box-shadow 0.5s ease-in-out;
+    opacity: 1;
+    transform: scale(1);
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(0, 255, 102, 0.3);
+    border: 2px solid rgba(0, 255, 102, 0.5);
+    image-rendering: smooth;
+  }
+  
+  #visionFrame.fade-in {
+    opacity: 1;
+    transform: scale(1);
+    box-shadow: 0 0 20px rgba(0, 255, 102, 0.5);
+    animation: detectionFadeIn 0.5s ease-out;
+  }
+  
+  #visionFrame.fade-out {
+    opacity: 0.3;
+    transform: scale(0.99);
+    box-shadow: 0 0 15px rgba(0, 255, 102, 0.2);
+    animation: detectionFadeOut 0.5s ease-in;
+  }
+  
+  @keyframes detectionFadeIn {
+    0% {
+      opacity: 0;
+      transform: scale(0.98);
+      box-shadow: 0 0 5px rgba(0, 255, 102, 0.1);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1);
+      box-shadow: 0 0 20px rgba(0, 255, 102, 0.5);
+    }
+  }
+  
+  @keyframes detectionFadeOut {
+    0% {
+      opacity: 1;
+      transform: scale(1);
+      box-shadow: 0 0 20px rgba(0, 255, 102, 0.5);
+    }
+    100% {
+      opacity: 0.3;
+      transform: scale(0.99);
+      box-shadow: 0 0 15px rgba(0, 255, 102, 0.2);
+    }
+  }
+  
+  .ai-vision-error {
+    text-align: center;
+    color: var(--text);
+  }
+
+  /* Video Modal Styles - Glassmorphism Design */
+  .video-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2000;
+    display: none;
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+  }
+
+  .video-modal.show {
+    display: flex;
+    opacity: 1;
+  }
+
+  .video-modal-backdrop {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .video-modal-container {
+    position: relative;
+    margin: auto;
+    max-width: 90vw;
+    max-height: 90vh;
+    width: 800px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 24px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+    transform: scale(0.9);
+    transition: transform 0.3s ease-in-out;
+  }
+
+  .video-modal.show .video-modal-container {
+    transform: scale(1);
+  }
+
+  .video-modal-header {
+    padding: 24px 32px 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    position: relative;
+  }
+
+  .video-modal-title {
+    font-family: 'Dachi The Lynx', 'Poppins', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text);
+    margin: 0 0 8px 0;
+    text-align: center;
+  }
+
+  .video-modal-subtitle {
+    font-family: 'Dachi The Lynx', 'Poppins', sans-serif;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin: 0;
+    text-align: center;
+    opacity: 0.8;
+  }
+
+  .video-modal-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 40px;
+    height: 40px;
+    border: none;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 50%;
+    color: var(--text);
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+  }
+
+  .video-modal-close:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: scale(1.1);
+  }
+
+  .video-modal-content {
+    padding: 0;
+    position: relative;
+  }
+
+  #instructionVideo {
+    width: 100%;
+    height: auto;
+    max-height: 60vh;
+    object-fit: cover;
+    border-radius: 0 0 24px 24px;
+    display: block;
+  }
+
+  /* Responsive adjustments */
+  @media (max-width: 768px) {
+    .video-modal-container {
+      width: 95vw;
+      margin: 20px auto;
+    }
+    
+    .video-modal-title {
+      font-size: 1.3rem;
+    }
+    
+    .video-modal-subtitle {
+      font-size: 0.8rem;
+    }
+    
+    .video-modal-header {
+      padding: 20px 24px 12px;
+    }
+  }
+  
+  .error-icon {
+    font-size: 3rem;
+    margin-bottom: 20px;
+  }
+  
+  .error-text {
+    font-family: 'Dachi The Lynx', 'Noto Sans Georgian', 'Poppins', sans-serif;
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+  }
+  
+  .retry-btn {
+    background: linear-gradient(180deg, #88ff1f, #73D700);
+    border: 1px solid rgba(0,0,0,0.25);
+    color: #0b2d00;
+    padding: 12px 24px;
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'Dachi The Lynx', 'Noto Sans Georgian', 'Poppins', sans-serif;
+    box-shadow: 0 12px 24px rgba(115,215,0,0.25);
+    transition: all 0.3s ease;
+  }
+  
+  .retry-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 32px rgba(115,215,0,0.35);
+  }
+  
+  .retry-btn:active {
+    transform: translateY(1px);
+  }
+  
+  /* Mobile responsive for AI Vision */
+  @media (max-width: 768px) {
+    .ai-vision-container {
+      width: 95vw;
+      height: 95vh;
+    }
+    
+    .ai-vision-header {
+      padding: 15px 20px;
+    }
+    
+    .ai-vision-title {
+      font-size: 1.2rem;
+    }
+    
+    .ai-vision-close {
+      width: 35px;
+      height: 35px;
+      font-size: 1rem;
+    }
+    
+    .detection-info {
+      flex-direction: column;
+      gap: 10px;
+    }
+  }
+  
+  
+  
