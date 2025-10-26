@@ -28,9 +28,12 @@ wheels/
 # Jupyter Notebook
 .ipynb_checkpoints
 
-# PyTorch
+# PyTorch (keep essential models)
 *.pth
-*.pt
+# Keep specific .pt files for deployment
+!runs/detect/train3/weights/best.pt
+!yolo11n.pt
+!yolov8n.pt
 
 # IDE
 .vscode/
@@ -49,24 +52,27 @@ Thumbs.db
 *.tmp
 *.temp
 
-# Model files (keep .pt for AI model)
+# Model files (keep essential ones for deployment)
 runs/detect/train/
 runs/detect/train2/
 runs/detect/train4/
-*.onnx
+# Keep ONNX model for deployment
+!models/best.onnx
 *.tflite
-# Keep runs/detect/train3/weights/best.pt for AI model
 
-# Training data
+# Training data (keep config files)
 train/
 valid/
 test/
-data.yaml
+# Keep essential config files
+!data.yaml
+!labels.json
 
-# Large video files
-*.mp4
+# Large video files (keep essential video for modal)
 *.avi
 *.mov
+# Keep video for Splice/Cleft modal
+!ylorwi.mp4
 
 # Node modules (if any)
 node_modules/

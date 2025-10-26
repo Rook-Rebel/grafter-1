@@ -1,0 +1,13 @@
+train: train/images
+val: valid/images
+test: test/images
+
+nc: 3
+names: ['0', 'Branch', 'stem']
+
+roboflow:
+  workspace: grafter-otlra
+  project: branch-xkpwd-5eggq
+  version: 1
+  license: MIT
+  url: https://universe.roboflow.com/grafter-otlra/branch-xkpwd-5eggq/dataset/1
